@@ -1,6 +1,6 @@
 {
   "name": "dsh-tool-council",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "General-purpose Blind Council primitives (council_open / council_seal / council_tally) for DeepSeek Harness (dsh) native managed subagents: works from 30-second blind votes to multi-file designs with code-level anonymization, Peer-Only tallying, and native Settings UI.",
   "type": "module",
   "license": "MIT",

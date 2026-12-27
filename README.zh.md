@@ -39,28 +39,37 @@
 
 ## 安装方式
 
-### 方式一：从 GitHub 直接安装（推荐）
+### 方式一：通过 npm 直接安装（推荐）
+
+```bash
+# 安装到 DSH Desktop
+dsh plugin --profile desktop add dsh-tool-council
+
+# 安装到 DSH Web / CLI profile
+dsh plugin --profile web add dsh-tool-council
+```
+
+也可以直接在 DSH Desktop 插件管理界面输入包名 `dsh-tool-council` 安装。
+
+### 方式二：从 GitHub 直接安装
 
 ```bash
 # 安装最新 main（DSH Desktop）
 dsh plugin --profile desktop add github:SeanZ/dsh-tool-council
 
 # 锁定正式版本标签
-dsh plugin --profile desktop add github:SeanZ/dsh-tool-council#v0.3.0
-
-# 安装到 DSH Web / CLI profile
-dsh plugin --profile web add github:SeanZ/dsh-tool-council
+dsh plugin --profile desktop add github:SeanZ/dsh-tool-council#v0.3.1
 ```
 
 > 仓库内已同步提交预构建的 `lib/` 产物，在 `pnpm` 默认禁止构建脚本的环境下也能一条命令即装即用。
 
-### 方式二：通过 GitHub Release 压缩包直装（无需本机 Git）
+### 方式三：通过 GitHub Release 压缩包直装（无需本机 Git）
 
 ```bash
 dsh plugin --profile desktop add https://github.com/SeanZ/dsh-tool-council/releases/latest/download/dsh-tool-council.tgz
 ```
 
-### 方式三：本地开发联调
+### 方式四：本地开发联调
 
 ```bash
 git clone https://github.com/SeanZ/dsh-tool-council.git

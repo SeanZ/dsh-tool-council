@@ -39,28 +39,37 @@ Instead of wrapping models inside an opaque, single-format, timeout-prone black 
 
 ## Installation
 
-### Option A: Install from GitHub (Recommended)
+### Option A: Install from npm (Recommended)
+
+```bash
+# For DSH Desktop
+dsh plugin --profile desktop add dsh-tool-council
+
+# For DSH Web / CLI profiles
+dsh plugin --profile web add dsh-tool-council
+```
+
+You can also install `dsh-tool-council` directly by package name in the DSH Desktop Plugin Manager UI.
+
+### Option B: Install from GitHub
 
 ```bash
 # Latest main (DSH Desktop)
 dsh plugin --profile desktop add github:SeanZ/dsh-tool-council
 
 # Pinned release tag
-dsh plugin --profile desktop add github:SeanZ/dsh-tool-council#v0.3.0
-
-# For DSH Web / CLI profiles
-dsh plugin --profile web add github:SeanZ/dsh-tool-council
+dsh plugin --profile desktop add github:SeanZ/dsh-tool-council#v0.3.1
 ```
 
 > Prebuilt `lib/` files are tracked in this repository so `dsh plugin add github:...` works cleanly under `pnpm`'s default build-script restrictions with zero host build step.
 
-### Option B: Install from GitHub Release Tarball (No Git Required)
+### Option C: Install from GitHub Release Tarball (No Git Required)
 
 ```bash
 dsh plugin --profile desktop add https://github.com/SeanZ/dsh-tool-council/releases/latest/download/dsh-tool-council.tgz
 ```
 
-### Option C: Local Development Link
+### Option D: Local Development Link
 
 ```bash
 git clone https://github.com/SeanZ/dsh-tool-council.git

@@ -5,17 +5,16 @@ on:
     tags:
       - 'v*'
 
-permissions:
-  contents: write
-
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: npm install
       - run: npm run check
       - name: Verify prebuilt lib/ matches source
@@ -39,3 +38,22 @@ jobs:
             "dsh-tool-council.tgz" \
             --title "${GITHUB_REF_NAME}" \
             --generate-notes
+
+  publish-npm:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Ensure npm >= 11.5.1 for Trusted Publishing (OIDC)
+        run: |
+          npm install -g npm@latest
+          npm --version
+      - run: npm install
+      - name: Publish to npm via OIDC Trusted Publishing
+        run: npm publish --access public --provenance
