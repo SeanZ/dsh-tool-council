@@ -1,0 +1,6 @@
+{
+  "plugin": {
+    "name": "Blind Council",
+    "description": "General-purpose blind council primitives (council_open / council_seal / council_tally) for DSH native managed subagents: works for quick votes, viewpoint debates, or multi-file designs with zero artificial timeouts, code-level blind sealing, and Peer-Only bias-adjusted tallying."
+  }
+}

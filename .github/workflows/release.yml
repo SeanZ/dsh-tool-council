@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run check
+      - name: Verify prebuilt lib/ matches source
+        run: |
+          if [ -n "$(git status --porcelain lib/)" ]; then
+            echo "lib/ is out of date with src/ or scripts/build-client.mjs. Run 'npm run build' and commit lib/ before tagging."
+            git status --short lib/
+            exit 1
+          fi
+      - name: Pack release tarballs
+        run: |
+          TGZ=$(npm pack | tail -n 1)
+          cp "$TGZ" dsh-tool-council.tgz
+          echo "TGZ=$TGZ" >> "$GITHUB_ENV"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "${TGZ}" \
+            "dsh-tool-council.tgz" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes

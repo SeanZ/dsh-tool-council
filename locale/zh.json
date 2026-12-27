@@ -1,0 +1,6 @@
+{
+  "plugin": {
+    "name": "多模型盲评议会 (Council)",
+    "description": "面向 DSH 原生托管 subagent 的通用盲评议会调度原语 (council_open / council_seal / council_tally)，不限领域与产物形态（投票、观点对比、深度多文件方案皆可），支持独立席位配置、代码层随机盲封与 Peer-Only 去自偏计票/计分。"
+  }
+}

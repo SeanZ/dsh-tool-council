@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run check
+      - name: Verify prebuilt lib/ is up to date
+        run: |
+          if [ -n "$(git status --porcelain lib/)" ]; then
+            echo "lib/ is out of date with src/ or scripts/build-client.mjs. Run 'npm run build' and commit lib/."
+            git status --short lib/
+            exit 1
+          fi

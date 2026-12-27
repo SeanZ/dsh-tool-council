@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+*.tgz
+*.tsbuildinfo
+.DS_Store
+*.log

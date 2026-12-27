@@ -1,0 +1,77 @@
+{
+  "name": "dsh-tool-council",
+  "version": "0.3.0",
+  "description": "General-purpose Blind Council primitives (council_open / council_seal / council_tally) for DeepSeek Harness (dsh) native managed subagents: works from 30-second blind votes to multi-file designs with code-level anonymization, Peer-Only tallying, and native Settings UI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SeanZ",
+  "homepage": "https://github.com/SeanZ/dsh-tool-council#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SeanZ/dsh-tool-council.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SeanZ/dsh-tool-council/issues"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rm -rf lib",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-client.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check": "npm run typecheck && npm run build && npm test",
+    "prepublishOnly": "npm run clean && npm run check"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "council",
+    "blind-review",
+    "multi-agent",
+    "subagent"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}
